@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Unofficial T68-C Web Driver Fix",
+  "version": "1.0.0",
+  "description": "Applies a verified one-expression T68-C keymap serialization fix to the pinned official driver bundle.",
+  "host_permissions": [
+    "https://www.illumipc.com/*",
+    "https://illumipc.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.illumipc.com/*",
+        "https://illumipc.com/*"
+      ],
+      "js": ["patch-core.js", "content.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
