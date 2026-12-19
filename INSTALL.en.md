@@ -1,27 +1,44 @@
 # Install and uninstall
 
+This extension uses the official Web Driver page and applies a fix only when it confirms a supported build. Do not save settings to the keyboard until you have completed these steps.
+
 ## Install
 
-1. Download the latest ZIP from GitHub Releases and extract it to a folder of your choice.
-2. In Google Chrome, open `chrome://extensions`.
-3. Enable **Developer mode**.
-4. Click **Load unpacked** and select the extracted `extension` folder.
-5. Open or reload `https://www.illumipc.com/`.
-6. In the driver's developer console, check `window.__T68C_UNOFFICIAL_FIX_STATUS__`. Proceed with a key change only when it reports `applied`.
+1. Open the [v1.0.0 GitHub Release](https://github.com/ususioaji8-a11y/T68C-WebDriver-Fix/releases/tag/v1.0.0) and download `T68C-WebDriver-Fix-v1.0.0.zip`.
+2. Right-click the downloaded ZIP and choose **Extract All**.
+3. In Google Chrome, open `chrome://extensions`.
+4. Turn on **Developer mode** in the upper-right corner.
+5. Choose **Load unpacked** and select the **`extension` folder** inside the extracted folder (do not select the ZIP itself).
+6. Open the [official Web Driver](https://www.illumipc.com/) in a new tab, or reload its existing tab.
+7. Check the fix status before saving any settings for the first time.
 
-`waiting` means the app bundle has not been processed yet. `blocked-unknown-bundle` means the official bundle is not the supported build; `blocked-patch-error` means its format was unexpected. In either case, do not write settings. Use the unmodified official driver or remove the extension. Never bypass the hash check.
+## Check the status
+
+On the official driver page, open Chrome Developer Tools (usually by pressing `F12`). Select the **Console** tab, enter this expression, and press Enter:
+
+```js
+window.__T68C_UNOFFICIAL_FIX_STATUS__
+```
+
+- `applied` means the fix was applied to the supported build. Confirm that the complete keymap has loaded and that the intended layer is selected before making changes.
+- `waiting` means processing has not completed. Check again after the official driver loads.
+- `blocked-unknown-bundle` or `blocked-patch-error` means the driver build is unsupported or its format is unexpected. **Do not write settings.** Remove the extension or use the official driver without the fix.
+
+Do not bypass the version check or modify the extension code.
 
 ## Uninstall
 
 1. Open `chrome://extensions`.
-2. Click **Remove** on **Unofficial T68-C Web Driver Fix**.
+2. Choose **Remove** for **Unofficial T68-C Web Driver Fix**.
 3. Close and reopen, or reload, the official driver tab.
 
-Removing the extension stops patching future page loads. A keymap already saved to the keyboard remains there; use the official driver to restore the original assignment if needed. A factory reset is not required.
+Removing the extension does not clear assignments already saved to the keyboard. Use the official driver to restore them if needed. A factory reset is not required.
 
 ## Safe use
 
-- Confirm backup and recovery options first.
-- Wait for the keymap and target layer to finish loading before making changes.
-- Do not write after a read error or incomplete load.
-- This extension does not grant WebHID access automatically. The official driver's normal connection and write flow is still required.
+- Check your keymap backup and recovery options first.
+- Do not save settings if a read error occurs or you cannot confirm the complete key list and target layer.
+- The extension does not grant WebHID access or perform USB operations. The official driver's normal workflow is still required.
+- Supported official bundle SHA-256: `445ADD7A0B6B98990D30D4866AC4975364E8176C6B8E2FE50A08701648185080`. An official driver update may stop the fix from applying. See [known limitations](LIMITATIONS.md).
+
+日本語: [INSTALL.md](INSTALL.md)。
